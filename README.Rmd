@@ -74,7 +74,8 @@ pak::pak("sportsdataverse/sdvmodels")
 ## **Quick start**
 
 Each `xgboost` model is the raw UBJ byte vector of the released file, so it
-loads with any `xgboost` version that reads UBJ:
+needs `xgboost` 3.1.0 or newer. An older version loads it without an error and
+scores it wrongly:
 
 ```{r example}
 library(sdvmodels)
