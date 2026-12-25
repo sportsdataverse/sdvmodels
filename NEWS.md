@@ -1,5 +1,7 @@
 # sdvmodels 0.1.0
 
+* `xgboost` 3.1.0 or newer is required. Older versions load every model without
+  an error and score it wrongly: `cfb_qbr_model` comes out about 54 points low.
 * `cfb_model()` loads a model as an `xgboost` booster and errors if its
   feature names no longer match `cfb_model_manifest`.
 * Initial release: the college football models of the `cfb_model_artifacts`
