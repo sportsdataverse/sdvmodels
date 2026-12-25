@@ -244,7 +244,7 @@
 <h2 id="quick-start">
 <strong>Quick start</strong><a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
-<p>Each <code>xgboost</code> model is the raw UBJ byte vector of the released file, so it loads with any <code>xgboost</code> version that reads UBJ:</p>
+<p>Each <code>xgboost</code> model is the raw UBJ byte vector of the released file, so it needs <code>xgboost</code> 3.1.0 or newer. An older version loads it without an error and scores it wrongly:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sdvmodels.sportsdataverse.org">sdvmodels</a></span><span class="op">)</span></span>
 <span></span>
