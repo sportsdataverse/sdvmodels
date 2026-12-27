@@ -103,7 +103,8 @@
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
     <p>A raw vector representation of an 'xgboost' model
 (<code>binary:logistic</code>). Features, in order: <code>posteam_spread</code>,
-<code>posteam_total</code>, <code>pos_score_diff</code>, <code>era</code> (integer era bucket).</p>
+<code>posteam_total</code>, <code>pos_score_diff</code>. The 2026-12 refit dropped the <code>era</code>
+feature the earlier model took.</p>
     </div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
@@ -115,7 +116,7 @@
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">xgboost</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.load.raw.html" class="external-link">xgb.load.raw</a></span><span class="op">(</span><span class="va">cfb_two_pt_model</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">xgboost</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/getinfo.html" class="external-link">getinfo</a></span><span class="op">(</span><span class="va">model</span>, <span class="st">"feature_name"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "posteam_spread" "posteam_total"  "pos_score_diff" "era"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "posteam_spread" "posteam_total"  "pos_score_diff"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

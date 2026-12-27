@@ -176,10 +176,10 @@ probability-weighted sum.</p>
 <span><span class="va">probs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">ep</span>, <span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.DMatrix.html" class="external-link">xgb.DMatrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">play</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/getinfo.html" class="external-link">getinfo</a></span><span class="op">(</span><span class="va">ep</span>, <span class="st">"feature_name"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="va">probs</span><span class="op">)</span>, <span class="va">contract</span><span class="op">$</span><span class="va">class_order</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         TD     Opp_TD         FG     Opp_FG     Safety Opp_Safety   No_Score </span></span>
-<span><span class="co">#&gt;      0.574      0.088      0.298      0.035      0.002      0.001      0.003</span></span>
+<span><span class="co">#&gt;      0.577      0.088      0.297      0.033      0.002      0.001      0.003</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">probs</span> <span class="op">*</span> <span class="va">contract</span><span class="op">$</span><span class="va">point_values</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 4.19562</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 4.211842</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="field-goal-make-probability">Field goal make probability<a class="anchor" aria-label="anchor" href="#field-goal-make-probability"></a>
@@ -204,10 +204,10 @@ comes from the card:</p>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;   yards_to_goal kick_distance p_make</span></span>
 <span><span class="co">#&gt; 1             5            22  0.939</span></span>
-<span><span class="co">#&gt; 2            15            32  0.823</span></span>
+<span><span class="co">#&gt; 2            15            32  0.827</span></span>
 <span><span class="co">#&gt; 3            25            42  0.675</span></span>
-<span><span class="co">#&gt; 4            35            52  0.495</span></span>
-<span><span class="co">#&gt; 5            45            62  0.366</span></span></code></pre></div>
+<span><span class="co">#&gt; 4            35            52  0.494</span></span>
+<span><span class="co">#&gt; 5            45            62  0.310</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="model-cards">Model cards<a class="anchor" aria-label="anchor" href="#model-cards"></a>
@@ -230,10 +230,10 @@ trained and on which seasons:</p>
 <span><span class="co">#&gt; [1] 8</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $training_seasons</span></span>
-<span><span class="co">#&gt; [1] 2004 2025</span></span>
+<span><span class="co">#&gt; [1] 2004 2026</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $trained_date</span></span>
-<span><span class="co">#&gt; [1] "2026-08-02"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "2026-12-01"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="where-the-models-come-from">Where the models come from<a class="anchor" aria-label="anchor" href="#where-the-models-come-from"></a>
