@@ -79,7 +79,8 @@
 #'
 #' @format A raw vector representation of an 'xgboost' model
 #'   (`binary:logistic`). Features, in order: `posteam_spread`,
-#'   `posteam_total`, `pos_score_diff`, `era` (integer era bucket).
+#'   `posteam_total`, `pos_score_diff`. The 2026-12 refit dropped the `era`
+#'   feature the earlier model took.
 #' @source The `cfb_model_artifacts` release of
 #'   <https://github.com/sportsdataverse/sportsdataverse-data>.
 #' @examples
@@ -204,7 +205,11 @@
 #' this package were taken from: bundle version, the expected points class
 #' contract (class order, point values and the permutation to the historical
 #' 'cfbfastR' level order), and for every asset its SHA-256, byte length,
-#' feature list and objective.
+#' feature list and objective. It lists the whole release, so it also names
+#' files this package does not ship: the pregame win probability model
+#' (`pgwp_model.ubj`), the running back evaluation model (`xrepa_final.pkl`),
+#' the previous fourth down model kept as a publishing check
+#' (`fd_model.r1_baseline.ubj`) and the gate records.
 #'
 #' @format A list parsed from the manifest's JSON.
 #' @source The `cfb_model_artifacts` release of
