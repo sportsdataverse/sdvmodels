@@ -7,7 +7,8 @@
 \format{
 A raw vector representation of an 'xgboost' model
 (\code{binary:logistic}). Features, in order: \code{posteam_spread},
-\code{posteam_total}, \code{pos_score_diff}, \code{era} (integer era bucket).
+\code{posteam_total}, \code{pos_score_diff}. The 2026-12 refit dropped the \code{era}
+feature the earlier model took.
 }
 \source{
 The \code{cfb_model_artifacts} release of

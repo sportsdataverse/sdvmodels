@@ -19,8 +19,8 @@ in the way 'fastrmodels' (CRAN) hosts the models of 'nflfastR'.
 
 ## Package size
 
-The installed size is 6.2 MB, of which data/ is 6.0 MB: the fitted models,
-already xz-compressed (the source tarball is 6.3 MB). The CRAN Repository
+The installed size is 6.3 MB, of which data/ is 6.1 MB: the fitted models,
+already xz-compressed (the source tarball is 6.5 MB). The CRAN Repository
 Policy says that where a large amount of data is required even after
 compression, consideration should be given to a separate data-only package
 which is updated only rarely. This package exists for that reason: it

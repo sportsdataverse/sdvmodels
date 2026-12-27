@@ -1,6 +1,6 @@
 # Each raw model must be the byte-identical artifact of the release it came
-# from (length from the manifest), and must still parse with the installed
-# xgboost. The print snapshots guard against breaking xgboost changes, as in
+# from (length and SHA-256 from the manifest), and must still parse with the
+# installed xgboost. The print snapshots guard against breaking xgboost changes, as in
 # fastrmodels.
 
 raw_models <- list(
@@ -28,13 +28,29 @@ test_that("raw models match the release manifest and parse with xgboost", {
     expect_s3_class(parsed, "xgb.Booster")
     expect_identical(xgboost::getinfo(parsed, "feature_name"), asset$features)
   }
-  # Every booster in the bundle is shipped, and every card matches its booster.
+  # Every booster in the bundle is shipped, but for the two sportsdataverse-py
+  # does not score with, and every card matches its booster.
   ubj <- grep("[.]ubj$", names(cfb_model_manifest$assets), value = TRUE)
-  expect_setequal(unlist(raw_models, use.names = FALSE), ubj)
+  expect_setequal(
+    c(unlist(raw_models, use.names = FALSE), "pgwp_model.ubj", "fd_model.r1_baseline.ubj"),
+    ubj
+  )
   for (card in names(cfb_model_cards)) {
     expect_identical(cfb_model_cards[[card]]$features,
                      cfb_model_manifest$assets[[paste0(card, ".ubj")]]$features,
                      info = card)
+  }
+})
+
+test_that("raw models have the SHA-256 the manifest records", {
+  sha256 <- get0("sha256sum", envir = asNamespace("tools")) # R 4.5.0 and newer
+  skip_if(is.null(sha256), "tools::sha256sum() is not available")
+  for (name in names(raw_models)) {
+    file <- tempfile(fileext = ".ubj")
+    writeBin(get(name, envir = asNamespace("sdvmodels")), file)
+    expect_identical(unname(sha256(file)),
+                     cfb_model_manifest$assets[[raw_models[[name]]]]$sha256, info = name)
+    unlink(file)
   }
 })
 
