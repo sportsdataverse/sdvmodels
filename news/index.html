@@ -96,13 +96,15 @@
 <li>
 <code><a href="../reference/cfb_model.html">cfb_model()</a></code> loads a model as an <code>xgboost</code> booster and errors if its feature names no longer match <code>cfb_model_manifest</code>.</li>
 <li>Initial release: the college football models of the <code>cfb_model_artifacts</code> release (expected points, win probability with and without the spread, overtime reach, field goal, fourth down conversion, two point conversion, expected pass, completion probability with and without air yards, and quarterback rating) as raw <code>xgboost</code> vectors, plus the punt distance distribution, the field position expected points table, the model cards and the bundle manifest. Bundle version 2026.12.12, the models cfbfastR and sportsdataverse-py score with as of that date.</li>
+<li>
+<code>cfb_punt_distribution</code> is the 2026-12-30 table, built from where the next drive really started, so touchbacks come out to the 20 instead of the 25. On 7,678 punts of 2026 it is off by 6.128 yards (CRPS) against 6.175 before.</li>
 <li>Bundle 2026.12.12 against 2026.10.12: all 11 models were refit, so every prediction moves.
 <ul><li>
 <code>cfb_two_pt_model</code> drops the <code>era</code> feature (3 features, not 4). Take the feature names from the booster (<code>xgboost::getinfo(m, "feature_name")</code>) instead of typing them. Every other model keeps its features.</li>
 <li>The expected points, win probability, overtime reach, expected pass and completion probability models are the 2026-12-01 retrain on reprocessed games from 2004 to 2026.</li>
 <li>
 <code>cfb_fd_model</code> and <code>cfb_qbr_model</code> are the 2026-12-02 refits. <code>cfb_fg_model</code> and <code>cfb_two_pt_model</code> are the 2026-12-12 refits: a longer kick is never more likely to be made, and two point tries are labeled from the scoreboard.</li>
-<li>The punt distribution and the field position table are unchanged.</li>
+<li>The field position table is unchanged.</li>
 </ul></li>
 <li>Bundle 2026.10.12 against 2026.09.09:
 <ul><li>
