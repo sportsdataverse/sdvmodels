@@ -5,7 +5,10 @@
 \alias{cfb_punt_distribution}
 \title{College football punt distance distribution}
 \format{
-A data frame; see \code{names(cfb_punt_distribution)}.
+A data frame, one row per kicking spot and starting spot:
+\code{yards_to_goal} is the punting team's distance to the goal line at the
+kick, \code{yards_to_goal_end} that distance where the next drive starts,
+after any return or touchback (100 is a return touchdown), and \code{pct} the share of punts, summing to 1 for each kick.
 }
 \source{
 The \code{cfb_model_artifacts} release of
@@ -15,8 +18,9 @@ The \code{cfb_model_artifacts} release of
 cfb_punt_distribution
 }
 \description{
-Empirical distribution of net punt yardage by field position, used by the
-fourth down decision models to score a punt.
+Where the other team's next drive starts after a punt, by the field position
+of the kick. The fourth down decision models use it to score a punt. Built
+from 50,611 punts of 2019 to 2025; a touchback comes out to the 20.
 }
 \examples{
 head(cfb_punt_distribution)
