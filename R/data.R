@@ -161,10 +161,14 @@
 
 #' College football punt distance distribution
 #'
-#' Empirical distribution of net punt yardage by field position, used by the
-#' fourth down decision models to score a punt.
+#' Where the other team's next drive starts after a punt, by the field position
+#' of the kick. The fourth down decision models use it to score a punt. Built
+#' from 50,611 punts of 2019 to 2025; a touchback comes out to the 20.
 #'
-#' @format A data frame; see `names(cfb_punt_distribution)`.
+#' @format A data frame, one row per kicking spot and landing spot:
+#'   `yards_to_goal` is the punting team's distance to the goal line at the
+#'   kick, `yards_to_goal_end` that distance at the landing spot (100 is a return
+#'   touchdown), and `pct` the share of punts, summing to 1 for each kick.
 #' @source The `cfb_model_artifacts` release of
 #'   <https://github.com/sportsdataverse/sportsdataverse-data>.
 #' @examples

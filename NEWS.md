@@ -12,6 +12,9 @@
   distribution, the field position expected points table, the model cards
   and the bundle manifest. Bundle version 2026.12.12, the models
   cfbfastR and sportsdataverse-py score with as of that date.
+* `cfb_punt_distribution` is the 2026-12-30 table, built from where the next
+  drive really started, so touchbacks come out to the 20 instead of the 25. On
+  7,678 punts of 2026 it is off by 6.128 yards (CRPS) against 6.175 before.
 * Bundle 2026.12.12 against 2026.10.12: all 11 models were refit, so every
   prediction moves.
   - `cfb_two_pt_model` drops the `era` feature (3 features, not 4). Take the
@@ -24,7 +27,7 @@
     `cfb_fg_model` and `cfb_two_pt_model` are the 2026-12-12 refits: a longer
     kick is never more likely to be made, and two point tries are labeled from
     the scoreboard.
-  - The punt distribution and the field position table are unchanged.
+  - The field position table is unchanged.
 * Bundle 2026.10.12 against 2026.09.09:
   - `cfb_qbr_model` is the 2026-09-30 retrain on the features the
     play-by-play processor serves. It drops the `spread` feature (9 features,

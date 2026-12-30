@@ -55,7 +55,7 @@ pak::pak("sportsdataverse/sdvmodels")
 | `cfb_cp_model`           | Completion probability                                           | `binary:logistic`            |
 | `cfb_cp_air_yards_model` | Completion probability where air yards are known                 | `binary:logistic`            |
 | `cfb_qbr_model`          | Quarterback rating                                               | `reg:squarederror`           |
-| `cfb_punt_distribution`  | Net punt yardage by field position                               | data frame                   |
+| `cfb_punt_distribution`  | Where the next drive starts after a punt                               | data frame                   |
 | `cfb_field_position_ep`  | Expected points by yards to goal                                 | data frame                   |
 | `cfb_model_cards`        | One model card per model                                         | list                         |
 | `cfb_model_manifest`     | The bundle manifest (feature contracts, SHA-256, EP class order) | list                         |
