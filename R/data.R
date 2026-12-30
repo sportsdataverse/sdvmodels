@@ -165,10 +165,10 @@
 #' of the kick. The fourth down decision models use it to score a punt. Built
 #' from 50,611 punts of 2019 to 2025; a touchback comes out to the 20.
 #'
-#' @format A data frame, one row per kicking spot and landing spot:
+#' @format A data frame, one row per kicking spot and starting spot:
 #'   `yards_to_goal` is the punting team's distance to the goal line at the
-#'   kick, `yards_to_goal_end` that distance at the landing spot (100 is a return
-#'   touchdown), and `pct` the share of punts, summing to 1 for each kick.
+#'   kick, `yards_to_goal_end` that distance where the next drive starts,
+#'   after any return or touchback (100 is a return touchdown), and `pct` the share of punts, summing to 1 for each kick.
 #' @source The `cfb_model_artifacts` release of
 #'   <https://github.com/sportsdataverse/sportsdataverse-data>.
 #' @examples

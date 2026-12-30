@@ -5,10 +5,10 @@
 \alias{cfb_punt_distribution}
 \title{College football punt distance distribution}
 \format{
-A data frame, one row per kicking spot and landing spot:
+A data frame, one row per kicking spot and starting spot:
 \code{yards_to_goal} is the punting team's distance to the goal line at the
-kick, \code{yards_to_goal_end} that distance at the landing spot (100 is a return
-touchdown), and \code{pct} the share of punts, summing to 1 for each kick.
+kick, \code{yards_to_goal_end} that distance where the next drive starts,
+after any return or touchback (100 is a return touchdown), and \code{pct} the share of punts, summing to 1 for each kick.
 }
 \source{
 The \code{cfb_model_artifacts} release of
